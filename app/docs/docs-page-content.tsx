@@ -185,6 +185,17 @@ export default function DocsPageContent() {
           <Link href="/icons" className="text-primary hover:underline">
             All icons
           </Link>
+          {" · "}
+          <Link href="/research" className="text-primary hover:underline">
+            Research data
+          </Link>
+          {" · "}
+          <Link
+            href="/compare/lucide-animated"
+            className="text-primary hover:underline"
+          >
+            vs lucide-animated
+          </Link>
         </p>
       </div>
     </div>
