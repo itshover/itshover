@@ -563,10 +563,7 @@ const FEATURED_BRAND_SLUGS: Partial<Record<CategorySlug, readonly string[]>> = {
   ],
 };
 
-function orderSlugsWithFeatured(
-  slug: CategorySlug,
-  icons: string[],
-): string[] {
+function orderSlugsWithFeatured(slug: CategorySlug, icons: string[]): string[] {
   const featured = FEATURED_BRAND_SLUGS[slug];
   if (!featured) return icons;
   const iconSet = new Set(icons);

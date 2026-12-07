@@ -160,8 +160,7 @@ export function buildDocsMarkdown(): string {
     .join("\n\n");
 
   const triggerBlock = DOCS_TRIGGER_RECIPES.map(
-    (recipe) =>
-      `### ${recipe.title}\n\n\`\`\`tsx\n${recipe.code}\n\`\`\``,
+    (recipe) => `### ${recipe.title}\n\n\`\`\`tsx\n${recipe.code}\n\`\`\``,
   ).join("\n\n");
 
   return `# Install and animate React icons

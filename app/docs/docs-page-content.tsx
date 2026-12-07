@@ -145,10 +145,7 @@ export default function DocsPageContent() {
             Ref handle:{" "}
             <code className="text-foreground">startAnimation()</code> and{" "}
             <code className="text-foreground">stopAnimation()</code>. See{" "}
-            <a
-              href="#trigger-recipes"
-              className="text-primary hover:underline"
-            >
+            <a href="#trigger-recipes" className="text-primary hover:underline">
               trigger recipes
             </a>{" "}
             for copy-paste examples.
@@ -162,10 +159,10 @@ export default function DocsPageContent() {
         <section id="trigger-recipes" className="mb-14 scroll-mt-24">
           <h2 className="mb-4 text-2xl font-semibold">Trigger recipes</h2>
           <p className="text-muted-foreground mb-8 max-w-3xl text-sm leading-relaxed">
-            Each snippet uses{" "}
-            <code className="text-foreground">HeartIcon</code> and the ref API
-            from <code className="text-foreground">icons/types.ts</code>. Swap in
-            any Its Hover icon the same way.
+            Each snippet uses <code className="text-foreground">HeartIcon</code>{" "}
+            and the ref API from{" "}
+            <code className="text-foreground">icons/types.ts</code>. Swap in any
+            Its Hover icon the same way.
           </p>
           <div className="space-y-10">
             {DOCS_TRIGGER_RECIPES.map((recipe) => (
