@@ -17,7 +17,7 @@ import {
   DOCS_INSTALL_MULTIPLE,
   DOCS_MANUAL_DEPENDENCY,
   DOCS_NEXT_NOTE,
-  DOCS_REF_EXAMPLE,
+  DOCS_TRIGGER_RECIPES,
   DOCS_VITE_NOTE,
   getDocsFaqs,
 } from "@/lib/docs-content";
@@ -156,12 +156,17 @@ Canonical: ${pageUrl(`/icons/category/${categorySlug}`)}
 export function buildDocsMarkdown(): string {
   const faqs = getDocsFaqs();
   const faqBlock = faqs
-    .map((f) => `## ${f.question}\n\n${f.answer}`)
+    .map((f) => `### ${f.question}\n\n${f.answer}`)
     .join("\n\n");
+
+  const triggerBlock = DOCS_TRIGGER_RECIPES.map(
+    (recipe) =>
+      `### ${recipe.title}\n\n\`\`\`tsx\n${recipe.code}\n\`\`\``,
+  ).join("\n\n");
 
   return `# Install and animate React icons
 
-Install with shadcn CLI or copy TSX manually. Control hover motion or call startAnimation() / stopAnimation() from a ref.
+Copy-paste animated React icons with Motion. Install via shadcn CLI or manual TSX copy; play on hover or trigger via ref on click, focus, or scroll.
 
 ## Install
 
@@ -187,11 +192,11 @@ ${DOCS_VITE_NOTE}
 
 Props: size, color, strokeWidth, className (see icons/types.ts).
 
-Ref: startAnimation(), stopAnimation().
+Ref: startAnimation(), stopAnimation(). See [trigger recipes](${pageUrl("/docs")}#trigger-recipes).
 
-\`\`\`tsx
-${DOCS_REF_EXAMPLE}
-\`\`\`
+## Trigger recipes
+
+${triggerBlock}
 
 ## Accessibility
 

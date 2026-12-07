@@ -6,7 +6,7 @@ import {
   DOCS_INSTALL_MULTIPLE,
   DOCS_MANUAL_DEPENDENCY,
   DOCS_NEXT_NOTE,
-  DOCS_REF_EXAMPLE,
+  DOCS_TRIGGER_RECIPES,
   DOCS_TYPES_PATH,
   DOCS_VITE_NOTE,
   getDocsFaqs,
@@ -16,6 +16,7 @@ const sections = [
   { id: "install", label: "Install" },
   { id: "usage", label: "Usage" },
   { id: "api", label: "API" },
+  { id: "trigger-recipes", label: "Trigger recipes" },
   { id: "accessibility", label: "Accessibility" },
   { id: "faq", label: "FAQ" },
 ] as const;
@@ -38,9 +39,10 @@ export default function DocsPageContent() {
           Install and animate React icons
         </h1>
         <p className="text-muted-foreground mb-8 max-w-3xl text-lg leading-relaxed">
-          Its Hover icons are Motion-powered React components. Install with the
-          shadcn CLI or copy TSX manually, then control hover motion or call
-          startAnimation() / stopAnimation() from a ref.
+          Copy-paste animated React icons built with Motion. Install with the
+          shadcn CLI or drop the TSX into your app, then let them play on hover
+          or call startAnimation() / stopAnimation() from a ref on click, focus,
+          or scroll.
         </p>
 
         <nav
@@ -139,18 +141,42 @@ export default function DocsPageContent() {
               on the root SVG
             </li>
           </ul>
-          <p className="text-muted-foreground mb-4 text-sm">
+          <p className="text-muted-foreground text-sm">
             Ref handle:{" "}
             <code className="text-foreground">startAnimation()</code> and{" "}
-            <code className="text-foreground">stopAnimation()</code>.
+            <code className="text-foreground">stopAnimation()</code>. See{" "}
+            <a
+              href="#trigger-recipes"
+              className="text-primary hover:underline"
+            >
+              trigger recipes
+            </a>{" "}
+            for copy-paste examples.
           </p>
-          <pre className="bg-muted/30 max-w-2xl overflow-x-auto rounded-xl border p-4 text-xs sm:text-sm">
-            <code>{DOCS_REF_EXAMPLE}</code>
-          </pre>
           <p className="text-muted-foreground mt-4 text-sm">
             Some icons document extra props on their detail page (for example
             trash-icon custom booleans).
           </p>
+        </section>
+
+        <section id="trigger-recipes" className="mb-14 scroll-mt-24">
+          <h2 className="mb-4 text-2xl font-semibold">Trigger recipes</h2>
+          <p className="text-muted-foreground mb-8 max-w-3xl text-sm leading-relaxed">
+            Each snippet uses{" "}
+            <code className="text-foreground">HeartIcon</code> and the ref API
+            from <code className="text-foreground">icons/types.ts</code>. Swap in
+            any Its Hover icon the same way.
+          </p>
+          <div className="space-y-10">
+            {DOCS_TRIGGER_RECIPES.map((recipe) => (
+              <div key={recipe.id}>
+                <h3 className="mb-3 text-lg font-medium">{recipe.title}</h3>
+                <pre className="bg-muted/30 max-w-2xl overflow-x-auto rounded-xl border p-4 text-xs sm:text-sm">
+                  <code>{recipe.code}</code>
+                </pre>
+              </div>
+            ))}
+          </div>
         </section>
 
         <section id="accessibility" className="mb-14 scroll-mt-24">
