@@ -41,6 +41,7 @@ export function truncateAtWord(text: string, maxLength: number): string {
 }
 
 export function iconDisplayName(slug: string): string {
+  if (slug === "apple-brand-logo") return "Apple";
   let base = slug;
   if (base.endsWith("-icon")) {
     base = base.slice(0, -5);

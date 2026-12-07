@@ -85,7 +85,6 @@ export const CATEGORY_ICON_SLUGS = {
     "upload-icon",
   ],
   "ai-logos": [
-    "brain-circuit-icon",
     "brand-aistudio-icon",
     "brand-anthropic-icon",
     "brand-cursor-icon",
@@ -128,7 +127,6 @@ export const CATEGORY_ICON_SLUGS = {
   ],
   "brand-logos": [
     "apple-brand-logo",
-    "brain-circuit-icon",
     "brand-aistudio-icon",
     "brand-anthropic-icon",
     "brand-aws-icon",
@@ -235,6 +233,7 @@ export const CATEGORY_ICON_SLUGS = {
     "battery-icon",
     "battery-pause-icon",
     "bluetooth-connected-icon",
+    "brain-circuit-icon",
     "brightness-down-icon",
     "cpu-icon",
     "device-airpods-icon",
@@ -538,17 +537,54 @@ export function getRelatedCategorySlugs(
   return scores.slice(0, limit).map((e) => e.other);
 }
 
+/** Well-known brands first in SEO snippets; only slugs that exist in the category. */
+const FEATURED_BRAND_SLUGS: Partial<Record<CategorySlug, readonly string[]>> = {
+  "brand-logos": [
+    "apple-brand-logo",
+    "brand-openai-icon",
+    "brand-anthropic-icon",
+    "github-icon",
+    "brand-vercel-icon",
+    "brand-stripe-icon",
+    "brand-google-icon",
+    "brand-react-icon",
+    "figma-icon",
+    "discord-icon",
+  ],
+  "ai-logos": [
+    "brand-openai-icon",
+    "brand-anthropic-icon",
+    "brand-gemini-icon",
+    "brand-xai-icon",
+    "brand-cursor-icon",
+    "github-copilot-icon",
+    "brand-ollama-icon",
+    "brand-grok-icon",
+  ],
+};
+
+function orderSlugsWithFeatured(slug: CategorySlug, icons: string[]): string[] {
+  const featured = FEATURED_BRAND_SLUGS[slug];
+  if (!featured) return icons;
+  const iconSet = new Set(icons);
+  const head = featured.filter((s) => iconSet.has(s));
+  const headSet = new Set(head);
+  const tail = icons.filter((s) => !headSet.has(s));
+  return [...head, ...tail];
+}
+
 export function categoryExampleNames(slug: CategorySlug, count = 4): string[] {
-  return getIconsForCategory(slug)
-    .slice(0, count)
-    .map((s) => iconDisplayName(s));
+  const ordered = orderSlugsWithFeatured(slug, getIconsForCategory(slug));
+  return ordered.slice(0, count).map((s) => iconDisplayName(s));
 }
 
 export function categoryBrandNamesForIntro(slug: CategorySlug): string[] {
   if (slug !== "brand-logos" && slug !== "ai-logos") return [];
-  const slugs = getIconsForCategory(slug);
-  return slugs
-    .map((s) => iconDisplayName(s))
-    .filter((name, i, arr) => arr.indexOf(name) === i)
-    .sort((a, b) => a.localeCompare(b));
+  const slugs = orderSlugsWithFeatured(slug, getIconsForCategory(slug));
+  const names: string[] = [];
+  for (const s of slugs) {
+    const name = iconDisplayName(s);
+    if (!names.includes(name)) names.push(name);
+  }
+  return names;
 }
