@@ -9,9 +9,9 @@ import { LINKS } from "@/constants";
 const iconCount = getIconCount();
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Docs: Install and Animate React Icons | Its Hover",
+  title: "Docs: Animate React Icons on Hover | Its Hover",
   description:
-    "Install Its Hover icons with the shadcn CLI or manual copy, use them in Next.js and Vite, and trigger Motion animations with startAnimation() and stopAnimation().",
+    "Copy-paste React icons that animate on hover, click, focus, and scroll. Install via shadcn CLI; trigger Motion with startAnimation() and stopAnimation().",
   path: "/docs",
   markdownPath: "/docs.md",
 });

@@ -21,6 +21,7 @@ export function buildLlmsTxt(): string {
     `- CLI: \`npx shadcn@latest add ${REGISTRY_INSTALL_HOST}/r/<icon-slug>.json\``,
     "- Manual: install `motion`, add `types.ts`, copy the icon TSX from the icon page.",
     "- Ref API: every icon exposes `startAnimation()` and `stopAnimation()` via ref.",
+    `- Trigger recipes (hover, focus, click, scroll, reduced motion): ${pageUrl("/docs")}#trigger-recipes`,
     "- Props: `size`, `color`, `strokeWidth`, `className` (plus per-icon custom props when listed).",
     "",
     "## Pages",
