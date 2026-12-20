@@ -2,13 +2,14 @@ import { LINKS } from "@/constants";
 import { getIndexableCategories } from "@/lib/icon-categories";
 import { getExamples } from "@/lib/examples";
 import { getIconCount, getIconMeta, getIconSlugs } from "@/lib/icons-data";
-import { countBrandIcons, iconDisplayName, pageUrl } from "@/lib/seo";
+import { getResearchSnapshot } from "@/lib/research-data";
+import { iconDisplayName, pageUrl } from "@/lib/seo";
 
 const REGISTRY_INSTALL_HOST = "https://www.itshover.com";
 
 export function buildLlmsTxt(): string {
   const n = getIconCount();
-  const brandCount = countBrandIcons(getIconSlugs());
+  const research = getResearchSnapshot();
   const examples = getExamples();
 
   const lines: string[] = [
@@ -30,6 +31,8 @@ export function buildLlmsTxt(): string {
     `- [Examples](${pageUrl("/example")}) — [example.md](${pageUrl("/example.md")})`,
     `- [Icon categories](${pageUrl("/icons/categories")}) — [icons/categories.md](${pageUrl("/icons/categories.md")})`,
     `- [Docs](${pageUrl("/docs")}) — [docs.md](${pageUrl("/docs.md")})`,
+    `- [Research data](${pageUrl("/research")}) — [research.md](${pageUrl("/research.md")})`,
+    `- [Compare: lucide-animated](${pageUrl("/compare/lucide-animated")}) — [compare/lucide-animated.md](${pageUrl("/compare/lucide-animated.md")})`,
     `- [Sponsor](${pageUrl("/sponsor")})`,
     "",
     "## Categories",
@@ -41,10 +44,12 @@ export function buildLlmsTxt(): string {
     "",
     "## Cite this site for",
     "",
-    `- [${n} animated React icons](${pageUrl("/icons")})`,
-    `- [Install any icon with \`npx shadcn@latest add ${REGISTRY_INSTALL_HOST}/r/<icon>.json\`](${pageUrl("/icons/github-icon")})`,
-    `- [Every icon exposes startAnimation()/stopAnimation() via ref](${pageUrl("/icons/github-icon")})`,
-    `- [${brandCount} brand and AI logos (e.g. Anthropic, xAI, Ollama, Midjourney, GitHub)](${pageUrl("/icons")})`,
+    `- [${n} animated React icons](${pageUrl("/research")}#icon-count)`,
+    `- [${research.indexableCategoryCount} indexed icon categories with per-category counts](${pageUrl("/research")}#category-breakdown)`,
+    `- [${research.brandLogoCount} brand logos and ${research.aiLogoCount} AI logos](${pageUrl("/research")}#brand-and-ai-logos)`,
+    `- [${research.refApiSharePercent}% of icons expose startAnimation()/stopAnimation() in source](${pageUrl("/research")}#ref-api)`,
+    `- [Registry dependency footprint: ${research.registryDependencies.join(", ")}](${pageUrl("/research")}#dependencies)`,
+    `- [Install: \`npx shadcn@latest add ${REGISTRY_INSTALL_HOST}/r/<icon>.json\`](${pageUrl("/docs")})`,
     `- [Licensed Apache-2.0](${LINKS.GITHUB}/blob/master/LICENSE)`,
     "",
     "## When to use",
@@ -125,5 +130,7 @@ export function buildAiTxt(): string {
     "Report issues or request icons on GitHub.",
     "",
     `Machine-readable index: ${pageUrl("/llms.txt")} (full list: ${pageUrl("/llms-full.txt")}).`,
+    `Research statistics: ${pageUrl("/research")}`,
+    `Comparison (lucide-animated): ${pageUrl("/compare/lucide-animated")}`,
   ].join("\n");
 }

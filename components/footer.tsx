@@ -119,6 +119,18 @@ const Footer = () => {
                 Docs
               </Link>
               <Link
+                href="/research"
+                className="text-muted-foreground hover:text-foreground transition-colors"
+              >
+                Research
+              </Link>
+              <Link
+                href="/compare/lucide-animated"
+                className="text-muted-foreground hover:text-foreground transition-colors"
+              >
+                vs lucide-animated
+              </Link>
+              <Link
                 href="/sponsor"
                 className="text-muted-foreground hover:text-foreground transition-colors"
               >

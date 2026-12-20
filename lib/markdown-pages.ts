@@ -28,6 +28,18 @@ import {
   getIconSlugs,
   getRelatedIconSlugs,
 } from "@/lib/icons-data";
+import {
+  getCompareIntroParagraph,
+  getLucideAnimatedCompareTable,
+} from "@/lib/compare/entries";
+import { LUCIDE_ANIMATED_FACTS } from "@/lib/compare/lucide-animated-facts";
+import {
+  getResearchFaqs,
+  getResearchIntroParagraph,
+  getResearchSnapshot,
+  RESEARCH_METHOD_SOURCES,
+  researchCiteLine,
+} from "@/lib/research-data";
 import { iconDisplayName, pageUrl } from "@/lib/seo";
 
 const REGISTRY_HOST = "https://itshover.com";
@@ -234,4 +246,99 @@ View live: ${pageUrl(`/example/${slug}`)}
 
 export function getAllIconSlugsForMarkdown(): string[] {
   return [...new Set(getIconSlugs())].sort((a, b) => a.localeCompare(b));
+}
+
+export function buildResearchMarkdown(): string {
+  const data = getResearchSnapshot();
+  const intro = getResearchIntroParagraph();
+  const categoryLines = data.categoryRows.map(
+    (row) => `| ${row.label} | ${row.count} |`,
+  );
+  const faqBlock = getResearchFaqs()
+    .map((f) => `### ${f.question}\n\n${f.answer}`)
+    .join("\n\n");
+
+  return `# Its Hover icon data ${data.generatedAt.slice(0, 4)}
+
+${intro}
+
+## Icon count {#icon-count}
+
+${data.totalIcons} icons in ICON_LIST (${data.generatedAt}).
+
+## Category breakdown {#category-breakdown}
+
+| Category | Icons |
+| -------- | ----- |
+${categoryLines.join("\n")}
+
+## Brand and AI logos {#brand-and-ai-logos}
+
+Brand logos: ${data.brandLogoCount}. AI logos: ${data.aiLogoCount}.
+
+## Custom props {#custom-props}
+
+${data.iconsWithCustomProps} icons with customProps.
+
+## Keywords {#keywords}
+
+Mean ${data.keywordStats.average}; median ${data.keywordStats.median}.
+
+## Dependencies {#dependencies}
+
+${data.registryDependencies.join(", ")}.
+
+## Source size {#bundle-size}
+
+Median ${data.sourceSizeBytes.median} bytes; ${data.sourceLineCount.median} lines.
+
+## Ref API {#ref-api}
+
+${data.refApiCount} icons (${data.refApiSharePercent}%).
+
+## Methodology {#methodology}
+
+Sources: ${RESEARCH_METHOD_SOURCES.join(", ")}.
+
+## Cite {#cite}
+
+${researchCiteLine()}
+
+## FAQ
+
+${faqBlock}
+
+Canonical: ${pageUrl("/research")}
+`;
+}
+
+export function buildCompareMarkdown(slug: string): string | null {
+  if (slug !== "lucide-animated") return null;
+  const intro = getCompareIntroParagraph("lucide-animated");
+  const table = getLucideAnimatedCompareTable();
+  const rows = table
+    .map((r) => `| ${r.label} | ${r.itsHover} | ${r.other} |`)
+    .join("\n");
+  const other = LUCIDE_ANIMATED_FACTS;
+
+  return `# Its Hover vs lucide-animated
+
+${intro}
+
+## Comparison
+
+| Topic | Its Hover | lucide-animated |
+| ----- | ----------- | ----------------- |
+${rows}
+
+## Install
+
+Its Hover: \`npx shadcn@latest add ${REGISTRY_HOST}/r/github-icon.json\`
+
+lucide-animated: \`${other.installCommand}\`
+
+Sources (${other.asOf}): ${other.sources.map((s) => s.url).join(", ")}
+
+Canonical: ${pageUrl("/compare/lucide-animated")}
+`;
 }

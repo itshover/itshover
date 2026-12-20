@@ -24,6 +24,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     },
     { url: `${baseUrl}/docs`, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${baseUrl}/research`, changeFrequency: "weekly", priority: 0.8 },
+    {
+      url: `${baseUrl}/compare/lucide-animated`,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    },
     { url: `${baseUrl}/example`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/sponsor`, changeFrequency: "monthly", priority: 0.7 },
     ...categoryPages,
