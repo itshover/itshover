@@ -2846,6 +2846,23 @@
       ]
     },
     {
+      "name": "droplets-icon",
+      "type": "registry:ui",
+      "registryDependencies": [],
+      "dependencies": ["motion"],
+      "devDependencies": [],
+      "files": [
+        {
+          "path": "icons/droplets-icon.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "icons/types.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "drum-icon",
       "type": "registry:ui",
       "title": "Drum",
